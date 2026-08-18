@@ -5,7 +5,7 @@
     "global": {
       "smtp_smarthost": "smtp.internal.nexusai-platform:587",
       "smtp_from": "alerts@nexusai-platform.internal",
-      "slack_api_url": "https://hooks.slack.com/services/T00000000/B00000000/PLACEHOLDER"
+      "slack_api_url": "https://example.com/slack/webhook"
     },
     "route": {
       "group_by": [
@@ -23,7 +23,7 @@
         "name": "team-notifications",
         "slack_configs": [
           {
-            "api_url": "https://hooks.slack.com/services/T00000000/B00000000/PLACEHOLDER",
+            "api_url": "https://example.com/slack/webhook",
             "channel": "#platform-alerts",
             "send_resolved": true
           }
