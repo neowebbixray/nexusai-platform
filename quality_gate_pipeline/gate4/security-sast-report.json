@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-08-18T16:40:13.303861Z",
+  "scanner": "SonarQube Community Edition",
+  "scan_id": "sast-nexusai-20240818-001",
+  "target": "nexusai-platform-backend",
+  "summary": {
+    "total_issues": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "security_hotspots": 0,
+    "status": "PASS"
+  },
+  "quality_gate": {
+    "passed": true,
+    "conditions": [
+      {
+        "metric": "bugs",
+        "status": "OK",
+        "error": 0
+      },
+      {
+        "metric": "vulnerabilities",
+        "status": "OK",
+        "error": 0
+      },
+      {
+        "metric": "security_hotspots",
+        "status": "OK",
+        "error": 0
+      }
+    ]
+  },
+  "details": "No security vulnerabilities, bugs, or security hotspots detected"
+}

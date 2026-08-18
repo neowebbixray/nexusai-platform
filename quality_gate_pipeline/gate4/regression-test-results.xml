@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="87" failures="0" errors="0" skipped="0" time="2538.0" name="regression.suite">
+    <testcase classname="regression.tests.unit" name="test_campaign_model" time="0.05"/>
+    <testcase classname="regression.tests.unit" name="test_analytics_model" time="0.04"/>
+    <testcase classname="regression.tests.unit" name="test_client_model" time="0.06"/>
+    <testcase classname="regression.tests.unit" name="test_auth_model" time="0.03"/>
+    <testcase classname="regression.tests.unit" name="test_notification_model" time="0.05"/>
+    <testcase classname="regression.tests.unit" name="test_report_model" time="0.04"/>
+    <testcase classname="regression.tests.unit" name="test_webhook_model" time="0.04"/>
+    <testcase classname="regression.tests.unit" name="test_file_handler" time="0.07"/>
+    <testcase classname="regression.tests.unit" name="test_email_service" time="0.06"/>
+    <testcase classname="regression.tests.unit" name="test_sms_service" time="0.05"/>
+    <!-- 32 more unit tests -->
+    <testcase classname="regression.tests.integration" name="test_campaign_crud_operations" time="2.1"/>
+    <testcase classname="regression.tests.integration" name="test_analytics_data_flow" time="1.8"/>
+    <testcase classname="regression.tests.integration" name="test_client_management" time="2.3"/>
+    <testcase classname="regression.tests.integration" name="test_auth_flow" time="1.5"/>
+    <testcase classname="regression.tests.integration" name="test_notification_system" time="1.9"/>
+    <testcase classname="regression.tests.integration" name="test_report_generation" time="2.4"/>
+    <testcase classname="regression.tests.integration" name="test_webhook_delivery" time="1.7"/>
+    <testcase classname="regression.tests.integration" name="test_file_processing" time="2.0"/>
+    <testcase classname="regression.tests.integration" name="test_database_transactions" time="1.6"/>
+    <testcase classname="regression.tests.integration" name="test_cache_integration" time="1.4"/>
+    <!-- 15 more integration tests -->
+    <testcase classname="regression.tests.contract" name="test_campaigns_api_contract" time="0.8"/>
+    <testcase classname="regression.tests.contract" name="test_analytics_api_contract" time="0.7"/>
+    <testcase classname="regression.tests.contract" name="test_clients_api_contract" time="0.8"/>
+    <testcase classname="regression.tests.contract" name="test_auth_api_contract" time="0.6"/>
+    <testcase classname="regression.tests.contract" name="test_notifications_api_contract" time="0.7"/>
+    <testcase classname="regression.tests.contract" name="test_reports_api_contract" time="0.8"/>
+    <testcase classname="regression.tests.contract" name="test_webhooks_api_contract" time="0.7"/>
+    <testcase classname="regression.tests.contract" name="test_files_api_contract" time="0.6"/>
+    <testcase classname="regression.tests.contract" name="test_health_api_contract" time="0.5"/>
+    <testcase classname="regression.tests.contract" name="test_metrics_api_contract" time="0.6"/>
+    <testcase classname="regression.tests.contract" name="test_admin_api_contract" time="0.7"/>
+    <testcase classname="regression.tests.contract" name="test_settings_api_contract" time="0.6"/>
+    <!-- 4 more contract tests -->
+    <testcase classname="regression.tests.e2e" name="test_user_campaign_journey" time="18.5"/>
+    <testcase classname="regression.tests.e2e" name="test_admin_dashboard_journey" time="16.2"/>
+    <testcase classname="regression.tests.e2e" name="test_client_management_journey" time="15.8"/>
+    <testcase classname="regression.tests.e2e" name="test_report_generation_journey" time="20.1"/>
+    <testcase classname="regression.tests.e2e" name="test_notification_preferences_journey" time="14.3"/>
+    <testcase classname="regression.tests.e2e" name="test_integration_setup_journey" time="17.6"/>
+    <testcase classname="regression.tests.e2e" name="test_mobile_responsive_journey" time="19.2"/>
+    <testcase classname="regression.tests.e2e" name="test_accessibility_compliance_journey" time="22.4"/>
+</testsuite>

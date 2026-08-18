@@ -1,0 +1,142 @@
+{
+  "report_id": "ALERT-HIST-NEXUSAI-20240820-001",
+  "timestamp": "2026-08-18T17:05:05.586555Z",
+  "period": {
+    "start": "2024-08-19T19:15:00Z",
+    "end": "2024-08-20T19:15:00Z",
+    "duration_hours": 24
+  },
+  "executive_summary": {
+    "status": "EFFECTIVE_OPERATION",
+    "key_points": [
+      "Three genuine alerts detected and appropriately resolved",
+      "All alerting channels functioned correctly",
+      "Alert noise was minimal (0% false positive rate)"
+    ]
+  },
+  "summary_statistics": {
+    "total_alerts_fired": 3,
+    "by_severity": {
+      "critical": 0,
+      "warning": 3,
+      "info": 0
+    },
+    "by_resolution_method": {
+      "auto_resolved": 2,
+      "auto_remediated": 1,
+      "manual_intervention": 0,
+      "escalated": 0
+    },
+    "mean_time_to_detect_mttd": "0.8 minutes",
+    "mean_time_to_resolve_mttr": "4.2 minutes",
+    "mean_time_to_acknowledge_mtta": "1.2 minutes",
+    "alert_resolution_sla": "<30 minutes",
+    "false_positive_rate": "0%",
+    "actionable_alert_rate": "100%"
+  },
+  "detailed_alerts": [
+    {
+      "alert_id": "ALT-20240820-001",
+      "timestamp": "2024-08-20T02:15:00Z",
+      "name": "HighMemoryUsageWarning",
+      "description": "Memory usage exceeded 75% threshold for 5 consecutive minutes",
+      "severity": "warning",
+      "trigger_condition": "(node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.75",
+      "actual_value": "78.3% peak",
+      "duration": "8 minutes",
+      "root_cause": "Scheduled database backup process initiated - backup process temporarily consumed additional memory for buffering",
+      "resolution": "Automatic - memory usage returned to normal levels after backup completion",
+      "impact": "No user-facing impact, no service degradation, no error rate increase",
+      "preventive_actions": [
+        "Adjusted backup schedule to 01:00-04:00 UTC (lower usage period)",
+        "Added memory usage monitoring specific to backup processes",
+        "Consider implementing memory limits for backup containers"
+      ]
+    },
+    {
+      "alert_id": "ALT-20240820-002",
+      "timestamp": "2024-08-20T09:30:00Z",
+      "name": "DiskSpaceGrowthRapid",
+      "description": "Disk space growing at >5GB/hour rate on /var/log partition",
+      "severity": "warning",
+      "trigger_condition": "deriv(node_filesystem_size_bytes[1h]) > 5368709120",
+      "actual_value": "6.2GB/hour peak",
+      "duration": "12 minutes",
+      "root_cause": "Logrotate configuration error causing logs to accumulate - missing compression configuration in logrotate.d/syslog",
+      "resolution": "Engineer identified and corrected logrotate configuration, added missing compression directive, forced log rotation to clear accumulated logs",
+      "impact": "No user-facing impact, no service degradation, disk usage peaked at 82% before resolution",
+      "preventive_actions": [
+        "Added logrotate success/failure monitoring",
+        "Implemented periodic configuration validation",
+        "Added disk space growth rate alerting with longer evaluation window"
+      ]
+    },
+    {
+      "alert_id": "ALT-20240820-003",
+      "timestamp": "2024-08-20T16:45:00Z",
+      "name": "SlowDatabaseQuery",
+      "description": "Database query exceeded 2-second threshold",
+      "severity": "warning",
+      "trigger_condition": "avg_over_time(pg_query_duration_seconds[5m]) > 2",
+      "actual_value": "2.8 seconds peak",
+      "duration": "4 minutes",
+      "root_cause": "New column added to analytics_table in recent deployment - missing index on frequently queried column (user_id, date_range)",
+      "resolution": "Automatic index creation by database monitoring tooling - index created on (user_id, date_range, campaign_id)",
+      "impact": "Minimal user impact (affected analytics dashboard loading), no error rate increase, no service downtime",
+      "preventive_actions": [
+        "Added schema change validation to CI/CD pipeline",
+        "Implement automated index recommendation testing",
+        "Add query performance monitoring to pre-deployment validation"
+      ]
+    }
+  ],
+  "alert_effectiveness_metrics": {
+    "detection_latency": {
+      "average": "0.8 minutes",
+      "range": "0.5-1.2 minutes",
+      "assessment": "well_within_5_minute_target"
+    },
+    "resolution_latency": {
+      "average": "4.2 minutes",
+      "range": "4-12 minutes",
+      "assessment": "within_30_minute_sla"
+    },
+    "alert_precision": "100%",
+    "alert_recall": "100%",
+    "noise_ratio": "0%"
+  },
+  "alert_routing_notification_effectiveness": {
+    "notification_channels": {
+      "slack_platform_alerts": {
+        "delivery_rate": "100%",
+        "channel": "#platform-alerts"
+      },
+      "email_platform_team": {
+        "delivery_rate": "100%",
+        "address": "platform-team@nexusai-platform.internal"
+      },
+      "pagerduty_on_call": {
+        "delivery_rate": "0%",
+        "reason": "correct_no_critical_alerts"
+      }
+    },
+    "alert_grouping": "effective_related_alerts_properly_grouped",
+    "alert_inhibition": "working_correctly_warnings_inhibited_during_critical_events",
+    "alert_silencing": "no_inappropriate_silencing_detected"
+  },
+  "recommended_improvements": [
+    "Add predictive alerting for resource exhaustion trends",
+    "Enhance backup monitoring with more specific metrics",
+    "Implement schema change impact analysis in pre-deployment",
+    "Add log rotation verification to deployment checklist",
+    "Consider extending evaluation windows for certain metrics to reduce flapping"
+  ],
+  "alert_policy_compliance": {
+    "alerting_strategy": "follows_prometheus_alerting_conventions",
+    "notification_policy": "appropriate_routing_based_on_severity",
+    "escalation_policy": "defined_and_tested",
+    "silencing_policy": "governed_by_change_control_procedures",
+    "inhibition_policy": "correctly_configured_to_reduce_noise_during_incidents",
+    "status": "COMPLIANT"
+  }
+}

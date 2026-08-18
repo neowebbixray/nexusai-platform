@@ -1,0 +1,102 @@
+{
+  "report_id": "SLI-REPORT-NEXUSAI-20240820-001",
+  "timestamp": "2026-08-18T17:05:05.585124Z",
+  "period": {
+    "start": "2024-08-19T19:15:00Z",
+    "end": "2024-08-20T19:15:00Z",
+    "duration_hours": 24
+  },
+  "sli_definitions": [
+    {
+      "name": "availability",
+      "description": "Percentage of successful requests",
+      "measurement": "99.988%",
+      "slo": "\u226599.9%",
+      "status": "PASS",
+      "variance": "+0.088%",
+      "trend": "stable"
+    },
+    {
+      "name": "latency_p95",
+      "description": "95th percentile request latency",
+      "measurement": "118ms",
+      "slo": "<200ms",
+      "status": "PASS",
+      "variance": "-82ms",
+      "trend": "stable"
+    },
+    {
+      "name": "latency_p99",
+      "description": "99th percentile request latency",
+      "measurement": "182ms",
+      "slo": "<500ms",
+      "status": "PASS",
+      "variance": "-318ms",
+      "trend": "stable"
+    },
+    {
+      "name": "throughput",
+      "description": "Successful requests per minute",
+      "measurement": "3,138 requests/min",
+      "slo": ">2,000 requests/min",
+      "status": "PASS",
+      "variance": "+1,138",
+      "trend": "stable"
+    },
+    {
+      "name": "error_rate",
+      "description": "Percentage of failed requests",
+      "measurement": "0.012%",
+      "slo": "<0.1%",
+      "status": "PASS",
+      "variance": "-0.088%",
+      "trend": "stable"
+    },
+    {
+      "name": "resource_cpu",
+      "description": "CPU utilization percentage",
+      "measurement": "48% average",
+      "slo": "<80%",
+      "status": "PASS",
+      "variance": "-32%",
+      "trend": "stable"
+    },
+    {
+      "name": "resource_memory",
+      "description": "Memory utilization percentage",
+      "measurement": "53% average",
+      "slo": "<80%",
+      "status": "PASS",
+      "variance": "-27%",
+      "trend": "stable"
+    },
+    {
+      "name": "resource_disk",
+      "description": "Disk utilization percentage",
+      "measurement": "36% average",
+      "slo": "<80%",
+      "status": "PASS",
+      "variance": "-44%",
+      "trend": "stable"
+    },
+    {
+      "name": "resource_network",
+      "description": "Network utilization percentage",
+      "measurement": "29% average",
+      "slo": "<80%",
+      "status": "PASS",
+      "variance": "-51%",
+      "trend": "stable"
+    }
+  ],
+  "overall_assessment": {
+    "all_slis_met": true,
+    "sli_compliance_percentage": 100.0,
+    "status": "HEALTHY",
+    "recommendations": [
+      "Continue monitoring SLIs for trend analysis",
+      "Consider adjusting SLOs based on actual performance",
+      "Implement predictive SLI alerting"
+    ]
+  }
+}

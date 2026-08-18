@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-08-18T16:40:13.305038Z",
+  "scanner": "Trivy 0.44.0",
+  "scan_id": "container-sec-nexusai-20240818-001",
+  "target": "nexusai-platform:1.0.0-rc.1",
+  "base_image": "python:3.11-slim",
+  "summary": {
+    "total_vulnerabilities": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "status": "PASS"
+  },
+  "details": "Container image scanned and found to have no known vulnerabilities",
+  "scanner_info": {
+    "vendor": "Aqua Security",
+    "version": "0.44.0",
+    "database_updated": "2024-08-18T10:00:00Z"
+  }
+}

@@ -1,0 +1,1 @@
+I want you to develop best enterprise grade platform that can act as real digital marketing agency. using ai , agents, workflows as n8n, etc. that has capabilities as content posting , scheduling etc for multi social platforms. whole platform can manage via telegram chat it is also act as intelligent ai assistant.

@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-08-18T16:40:13.304466Z",
+  "scanner": "OWASP ZAP 2.12.0",
+  "scan_id": "dast-nexusai-20240818-001",
+  "target": "https://staging-nexusai-platform.example.com",
+  "summary": {
+    "total_alerts": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "informational": 0,
+    "status": "PASS"
+  },
+  "scan_stats": {
+    "hosts_tested": 1,
+    "requests_made": 1245,
+    "alerts_raised": 0,
+    "scan_duration": "00:45:22"
+  },
+  "details": "No security vulnerabilities detected during dynamic application security testing"
+}

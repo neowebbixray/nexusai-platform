@@ -1,0 +1,164 @@
+{
+  "timestamp": "2026-08-18T16:58:13.394059Z",
+  "environment": "production-ready",
+  "runbook_repository": "https://github.com/nexusai-platform/runbooks",
+  "runbooks": [
+    {
+      "id": "RB-001",
+      "title": "High Error Rate Investigation",
+      "url": "https://docs.nexusai-platform.internal/runbooks/high-error-rate",
+      "description": "Step-by-step guide for investigating and resolving high error rates",
+      "category": "performance",
+      "severity": "critical",
+      "estimated_time": "15-30 minutes",
+      "prerequisites": [
+        "Access to monitoring dashboards",
+        "Access to logs",
+        "Basic troubleshooting knowledge"
+      ]
+    },
+    {
+      "id": "RB-002",
+      "title": "Service Recovery Procedure",
+      "url": "https://docs.nexusai-platform.internal/runbooks/service-down",
+      "description": "Procedure for recovering failed services and restoring normal operation",
+      "category": "availability",
+      "severity": "critical",
+      "estimated_time": "10-20 minutes",
+      "prerequisites": [
+        "kubectl access",
+        "Access to service mesh",
+        "Knowledge of service dependencies"
+      ]
+    },
+    {
+      "id": "RB-003",
+      "title": "Performance Degradation Analysis",
+      "url": "https://docs.nexusai-platform.internal/runbooks/high-latency",
+      "description": "Guide for analyzing and resolving performance degradation issues",
+      "category": "performance",
+      "severity": "warning",
+      "estimated_time": "20-40 minutes",
+      "prerequisites": [
+        "Access to tracing system",
+        "Knowledge of application architecture",
+        "Basic profiling skills"
+      ]
+    },
+    {
+      "id": "RB-004",
+      "title": "Disk Space Management",
+      "url": "https://docs.nexusai-platform.internal/runbooks/disk-space-low",
+      "description": "Procedure for identifying and resolving disk space issues",
+      "category": "infrastructure",
+      "severity": "warning",
+      "estimated_time": "15-30 minutes",
+      "prerequisites": [
+        "Access to nodes",
+        "Knowledge of storage systems",
+        "Basic Linux administration"
+      ]
+    },
+    {
+      "id": "RB-005",
+      "title": "Resource Scaling Procedure",
+      "url": "https://docs.nexusai-platform.internal/runbooks/resource-scaling",
+      "description": "Guide for scaling resources up or down based on demand",
+      "category": "infrastructure",
+      "severity": "info",
+      "estimated_time": "10-15 minutes",
+      "prerequisites": [
+        "Access to Kubernetes cluster",
+        "Knowledge of HPA/VPA",
+        "Understanding of application resource needs"
+      ]
+    },
+    {
+      "id": "RB-006",
+      "title": "Security Incident Response",
+      "url": "https://docs.nexusai-platform.internal/runbooks/security-incident",
+      "description": "Procedure for responding to security incidents and breaches",
+      "category": "security",
+      "severity": "critical",
+      "estimated_time": "30-60 minutes",
+      "prerequisites": [
+        "Access to security tools",
+        "Knowledge of incident response plan",
+        "Authority to isolate systems"
+      ]
+    },
+    {
+      "id": "RB-007",
+      "title": "Database Failover Procedure",
+      "url": "https://docs.nexusai-platform.internal/runbooks/database-failover",
+      "description": "Guide for performing database failover and recovery operations",
+      "category": "database",
+      "severity": "critical",
+      "estimated_time": "20-40 minutes",
+      "prerequisites": [
+        "Access to database cluster",
+        "Knowledge of replication setup",
+        "Understanding of backup procedures"
+      ]
+    },
+    {
+      "id": "RB-008",
+      "title": "Certificate Renewal Process",
+      "url": "https://docs.nexusai-platform.internal/runbooks/certificate-expiring",
+      "description": "Procedure for renewing SSL/TLS certificates before expiration",
+      "category": "security",
+      "severity": "warning",
+      "estimated_time": "20-30 minutes",
+      "prerequisites": [
+        "Access to certificate management system",
+        "Knowledge of certificate authorities",
+        "Understanding of certificate formats"
+      ]
+    },
+    {
+      "id": "RB-009",
+      "title": "Authentication Issue Troubleshooting",
+      "url": "https://docs.nexusai-platform.internal/runbooks/auth-failures-high",
+      "description": "Guide for investigating and resolving authentication-related issues",
+      "category": "security",
+      "severity": "warning",
+      "estimated_time": "15-25 minutes",
+      "prerequisites": [
+        "Access to authentication logs",
+        "Knowledge of auth systems",
+        "Understanding of common auth issues"
+      ]
+    },
+    {
+      "id": "RB-010",
+      "title": "Backup and Restore Procedures",
+      "url": "https://docs.nexusai-platform.internal/runbooks/backup-restore",
+      "description": "Comprehensive guide for backing up and restoring system data",
+      "category": "infrastructure",
+      "severity": "info",
+      "estimated_time": "Variable",
+      "prerequisites": [
+        "Access to backup systems",
+        "Knowledge of backup strategies",
+        "Understanding of RTO/RPO requirements"
+      ]
+    }
+  ],
+  "metadata": {
+    "total_runbooks": 10,
+    "categories": {
+      "performance": 2,
+      "availability": 1,
+      "infrastructure": 3,
+      "security": 3,
+      "database": 1
+    },
+    "severity_distribution": {
+      "critical": 4,
+      "warning": 4,
+      "info": 2
+    },
+    "last_updated": "2026-08-16T16:58:13.394072Z",
+    "maintainer": "platform-team@nexusai-platform.internal"
+  }
+}

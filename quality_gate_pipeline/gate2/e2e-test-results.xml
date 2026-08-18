@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="12" failures="0" errors="0" skipped="0" time="180.8" name="tests.e2e">
+    <testcase classname="tests.e2e.test_user_journeys" name="test_create_campaign_journey" time="15.2"/>
+    <testcase classname="tests.e2e.test_user_journeys" name="test_view_analytics_dashboard" time="14.8"/>
+    <testcase classname="tests.e2e.test_user_journeys" name="test_manage_client_account" time="13.9"/>
+    <testcase classname="tests.e2e.test_user_journeys" name="test_generate_and_download_report" time="16.5"/>
+    <testcase classname="tests.e2e.test_user_journeys" name="test_setup_automated_reporting" time="17.2"/>
+    <testcase classname="tests.e2e.test_user_journeys" name="test_configure_notification_preferences" time="12.7"/>
+    <testcase classname="tests.e2e.test_admin_journeys" name="test_manage_user_roles" time="14.3"/>
+    <testcase classname="tests.e2e.test_admin_journeys" name="test_view_system_metrics" time="13.8"/>
+    <testcase classname="tests.e2e.test_admin_journeys" name="test_configure_integrations" time="15.6"/>
+    <testcase classname="tests.e2e.test_mobile_journeys" name="test_mobile_campaign_creation" time="16.1"/>
+    <testcase classname="tests.e2e.test_mobile_journeys" name="test_mobile_analytics_viewing" time="15.9"/>
+    <testcase classname="tests.e2e.test_accessibility_journey" name="test_full_accessibility_compliance" time="20.4"/>
+</testsuite>

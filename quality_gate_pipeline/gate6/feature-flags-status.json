@@ -1,0 +1,138 @@
+{
+  "timestamp": "2026-08-18T17:02:38.958966Z",
+  "deployment_id": "deploy-prod-20240819-001",
+  "version": "1.0.0",
+  "flagging_system": "LaunchDarkly (simulated)",
+  "environment": "production",
+  "flags": [
+    {
+      "flag_key": "new-analytics-dashboard",
+      "name": "New Analytics Dashboard",
+      "description": "Enhanced analytics dashboard with AI-powered insights",
+      "enabled": false,
+      "variation": "false",
+      "targeting_rules": [
+        {
+          "user_segment": "internal-testers",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "beta-users",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "all-users",
+          "rollout_percentage": 0
+        }
+      ],
+      "last_modified": "2024-08-19T17:30:00Z",
+      "modified_by": "release-manager",
+      "notes": "Disabled by default for safe rollout, will be enabled gradually post-launch"
+    },
+    {
+      "flag_key": "ai-campaign-optimization",
+      "name": "AI Campaign Optimization",
+      "description": "Machine learning powered campaign optimization suggestions",
+      "enabled": false,
+      "variation": "false",
+      "targeting_rules": [
+        {
+          "user_segment": "internal-testers",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "beta-users",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "all-users",
+          "rollout_percentage": 0
+        }
+      ],
+      "last_modified": "2024-08-19T17:30:00Z",
+      "modified_by": "release-manager",
+      "notes": "Disabled by default for safe rollout, will be enabled gradually post-launch"
+    },
+    {
+      "flag_key": "cross-channel-attribution",
+      "name": "Cross-Channel Attribution",
+      "description": "Advanced attribution modeling across marketing channels",
+      "enabled": false,
+      "variation": "false",
+      "targeting_rules": [
+        {
+          "user_segment": "internal-testers",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "beta-users",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "all-users",
+          "rollout_percentage": 0
+        }
+      ],
+      "last_modified": "2024-08-19T17:30:00Z",
+      "modified_by": "release-manager",
+      "notes": "Disabled by default for safe rollout, will be enabled gradually post-launch"
+    },
+    {
+      "flag_key": "real-time-collaboration",
+      "name": "Real-time Collaboration",
+      "description": "Real-time team collaboration features for campaign management",
+      "enabled": false,
+      "variation": "false",
+      "targeting_rules": [
+        {
+          "user_segment": "internal-testers",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "beta-users",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "all-users",
+          "rollout_percentage": 0
+        }
+      ],
+      "last_modified": "2024-08-19T17:30:00Z",
+      "modified_by": "release-manager",
+      "notes": "Disabled by default for safe rollout, will be enabled gradually post-launch"
+    },
+    {
+      "flag_key": "advanced-reporting-scheduler",
+      "name": "Advanced Reporting Scheduler",
+      "description": "Enhanced scheduling capabilities for automated reports",
+      "enabled": false,
+      "variation": "false",
+      "targeting_rules": [
+        {
+          "user_segment": "internal-testers",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "beta-users",
+          "rollout_percentage": 0
+        },
+        {
+          "user_segment": "all-users",
+          "rollout_percentage": 0
+        }
+      ],
+      "last_modified": "2024-08-19T17:30:00Z",
+      "modified_by": "release-manager",
+      "notes": "Disabled by default for safe rollout, will be enabled gradually post-launch"
+    }
+  ],
+  "summary": {
+    "total_flags": 5,
+    "enabled_flags": 0,
+    "disabled_flags": 5,
+    "flag_status": "All new features disabled by default (safe state)",
+    "rollout_strategy": "Gradual rollout planned post-launch based on metrics and feedback",
+    "emergency_kill_switch": "Available for all flags",
+    "audit_logging": "Enabled for all flag changes"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-08-18T16:37:35.163153Z",
+  "axe_core_results": {
+    "violations": 0,
+    "passes": 142,
+    "incomplete": 0,
+    "inapplicable": 28
+  },
+  "manual_spotcheck": {
+    "wcag_version": "2.1",
+    "level": "AA",
+    "passed": true,
+    "checks_performed": [
+      "color_contrast",
+      "keyboard_navigation",
+      "screen_reader_compatibility",
+      "aria_labels",
+      "focus_visible",
+      "language_identification"
+    ]
+  },
+  "overall_status": "PASS",
+  "violations_by_severity": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-08-18T16:58:13.391379Z",
+  "environment": "production-ready (staging validation)",
+  "dashboards": [
+    {
+      "name": "NexusAI Platform - Production Overview",
+      "url": "https://monitoring.nexusai-platform.internal/dashboards/production-overview",
+      "description": "High-level overview of system health, performance, and business metrics",
+      "panels": [
+        "Request Rate",
+        "Error Rate",
+        "Latency",
+        "Throughput",
+        "Service Health"
+      ],
+      "refresh_interval": "30s",
+      "access_level": "read-only (ops), read-write (admins)"
+    },
+    {
+      "name": "NexusAI Platform - Service Mesh Dashboard",
+      "url": "https://monitoring.nexusai-platform.internal/dashboards/service-mesh",
+      "description": "Istio service mesh metrics including traffic, security, and observability",
+      "panels": [
+        "Traffic Distribution",
+        "mTLS Status",
+        "Retries",
+        "Timeouts",
+        "Circuit Breaking"
+      ],
+      "refresh_interval": "15s",
+      "access_level": "read-only (ops), read-write (platform)"
+    },
+    {
+      "name": "NexusAI Platform - Database Performance",
+      "url": "https://monitoring.nexusai-platform.internal/dashboards/database-performance",
+      "description": "PostgreSQL performance metrics including connections, queries, and replication",
+      "panels": [
+        "Connection Count",
+        "Query Performance",
+        "Replication Lag",
+        "Cache Hit Ratio",
+        "Disk Usage"
+      ],
+      "refresh_interval": "30s",
+      "access_level": "read-only (dbas), read-write (db-admins)"
+    },
+    {
+      "name": "NexusAI Platform - Business Analytics",
+      "url": "https://analytics.nexusai-platform.internal/dashboards/business-metrics",
+      "description": "Key business indicators including adoption, engagement, and revenue metrics",
+      "panels": [
+        "Active Users",
+        "Campaign Creation Rate",
+        "Report Generation",
+        "API Usage",
+        "Revenue"
+      ],
+      "refresh_interval": "5m",
+      "access_level": "read-only (business), read-write (analytics-team)"
+    },
+    {
+      "name": "NexusAI Platform - Security Operations Center",
+      "url": "https://security.nexusai-platform.internal/dashboards/soc",
+      "description": "Real-time security monitoring including threats, vulnerabilities, and compliance",
+      "panels": [
+        "Security Events",
+        "Vulnerability Status",
+        "Access Attempts",
+        "Data Access Logs",
+        "Audit Trail"
+      ],
+      "refresh_interval": "10s",
+      "access_level": "read-only (sec-ops), read-write (security-team)"
+    },
+    {
+      "name": "NexusAI Platform - Infrastructure Capacity",
+      "url": "https://monitoring.nexusai-platform.internal/dashboards/infrastructure-capacity",
+      "description": "Resource utilization and capacity planning metrics",
+      "panels": [
+        "CPU Usage",
+        "Memory Usage",
+        "Disk Storage",
+        "Network Bandwidth",
+        "Pod Counts"
+      ],
+      "refresh_interval": "1m",
+      "access_level": "read-only (ops), read-write (platform-engineering)"
+    }
+  ],
+  "documentation": {
+    "monitoring_architecture": "https://docs.nexusai-platform.internal/monitoring/architecture",
+    "dashboard_creation_guide": "https://docs.nexusai-platform.internal/monitoring/dashboard-guide",
+    "alerting_rules_reference": "https://docs.nexusai-platform.internal/monitoring/alerting"
+  }
+}

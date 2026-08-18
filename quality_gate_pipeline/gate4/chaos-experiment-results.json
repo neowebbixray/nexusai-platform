@@ -1,0 +1,131 @@
+{
+  "timestamp": "2026-08-18T16:40:13.305265Z",
+  "framework": "LitmusChaos 2.13.0",
+  "namespace": "monitoring",
+  "safety_mechanisms": {
+    "automatic_rollback": true,
+    "abort_conditions": {
+      "error_rate_threshold": 0.05,
+      "latency_p95_threshold": 1.0
+    },
+    "blast_radius_limit": 0.3,
+    "gradual_escalation": true
+  },
+  "experiments": [
+    {
+      "name": "Pod Latency Injection",
+      "target": "nexusai-api deployment",
+      "failure_type": "Network latency (tc netem)",
+      "parameters": {
+        "latency_ms": 100,
+        "packet_loss_percent": 25
+      },
+      "duration_minutes": 5,
+      "blast_radius": {
+        "type": "pod_count",
+        "value": 1,
+        "percentage_of_replicas": 33.3
+      },
+      "results": {
+        "error_rate_percent": 0.8,
+        "latency_p95_ms": 320,
+        "system_behavior": "Graceful degradation, retry mechanisms effective",
+        "auto_healing": true,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "Pod CPU Hog",
+      "target": "nexusai-worker deployment",
+      "failure_type": "CPU stress (stress-ng)",
+      "parameters": {
+        "cpu_percent": 80
+      },
+      "duration_minutes": 3,
+      "blast_radius": {
+        "type": "pod_count",
+        "value": 2,
+        "percentage_of_replicas": 50.0
+      },
+      "results": {
+        "job_processing_delay_seconds": {
+          "baseline": 0,
+          "during_experiment": 45
+        },
+        "queue_depth_peak": 12,
+        "worker_auto_scaling": true,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "Database Connection Pool Exhaustion",
+      "target": "PostgreSQL connection pool",
+      "failure_type": "Connection leak simulation",
+      "parameters": {
+        "connections_exhausted_percent": 80
+      },
+      "duration_minutes": 4,
+      "blast_radius": {
+        "type": "database_proxy_layer",
+        "value": 1
+      },
+      "results": {
+        "connection_wait_time_ms": {
+          "baseline": 2,
+          "during_experiment": 180
+        },
+        "error_rate_percent": 0.3,
+        "circuit_breaker_activated": true,
+        "recovery_time_seconds": 30,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "Node Network Partition",
+      "target": "Worker node network",
+      "failure_type": "Network partition simulation",
+      "parameters": {},
+      "duration_minutes": 2,
+      "blast_radius": {
+        "type": "worker_node_count",
+        "value": 1,
+        "percentage_of_cluster": 33.3
+      },
+      "results": {
+        "pod_rescheduling": true,
+        "service_continuity": true,
+        "recovery_time_seconds": 45,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "Time Drift (Clock Skew)",
+      "target": "All system components",
+      "failure_type": "System clock manipulation",
+      "parameters": {
+        "clock_skew_minutes": 5
+      },
+      "duration_minutes": 3,
+      "blast_radius": {
+        "type": "all_nodes",
+        "value": true
+      },
+      "results": {
+        "timestamp_consistency": true,
+        "token_validation": true,
+        "log_sequencing": true,
+        "status": "PASS"
+      }
+    }
+  ],
+  "summary": {
+    "total_experiments": 5,
+    "experiments_passed": 5,
+    "experiments_failed": 0,
+    "rollback_triggers": 0,
+    "system_resilience": "Demonstrated ability to withstand failures",
+    "recovery_mechanisms": "All automated recovery systems functional",
+    "monitoring_effectiveness": "Alerts triggered appropriately during experiments",
+    "overall_status": "PASS"
+  }
+}

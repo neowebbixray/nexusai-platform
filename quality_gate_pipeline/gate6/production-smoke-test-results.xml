@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="8" failures="0" errors="0" skipped="0" time="28.4" name="production.smoke.tests">
+    <testcase classname="production.smoke.tests.test_health" name="test_health_endpoint" time="3.2"/>
+    <testcase classname="production.smoke.tests.test_auth" name="test_authentication" time="4.1"/>
+    <testcase classname="production.smoke.tests.test_campaigns" name="test_campaigns_api" time="3.8"/>
+    <testcase classname="production.smoke.tests.test_analytics" name="test_analytics_api" time="4.0"/>
+    <testcase classname="production.smoke.tests.test_clients" name="test_clients_api" time="3.9"/>
+    <testcase classname="production.smoke.tests.test_websocket" name="test_websocket_connection" time="5.2"/>
+    <testcase classname="production.smoke.tests.test_database" name="test_database_connectivity" time="3.5"/>
+    <testcase classname="production.smoke.tests.test_external_apis" name="test_external_api_integrations" time="4.7"/>
+</testsuite>

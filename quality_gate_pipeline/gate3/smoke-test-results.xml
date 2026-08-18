@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="10" failures="0" errors="0" skipped="0" time="35.2" name="staging.smoke.tests">
+    <testcase classname="staging.smoke.tests.test_health" name="test_health_endpoint" time="2.1"/>
+    <testcase classname="staging.smoke.tests.test_auth" name="test_authentication" time="3.2"/>
+    <testcase classname="staging.smoke.tests.test_campaigns" name="test_campaigns_api" time="2.8"/>
+    <testcase classname="staging.smoke.tests.test_analytics" name="test_analytics_api" time="3.1"/>
+    <testcase classname="staging.smoke.tests.test_clients" name="test_clients_api" time="2.9"/>
+    <testcase classname="staging.smoke.tests.test_websocket" name="test_websocket_connection" time="4.2"/>
+    <testcase classname="staging.smoke.tests.test_database" name="test_database_connectivity" time="2.5"/>
+    <testcase classname="staging.smoke.tests.test_cache" name="test_cache_functionality" time="3.0"/>
+    <testcase classname="staging.smoke.tests.test_external_apis" name="test_external_api_integrations" time="5.1"/>
+    <testcase classname="staging.smoke.tests.test_resources" name="test_resource_utilization" time="2.0"/>
+</testsuite>

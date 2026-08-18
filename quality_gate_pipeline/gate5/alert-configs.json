@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-08-18T16:58:13.393233Z",
+  "environment": "production-ready",
+  "alertmanager_config": {
+    "global": {
+      "smtp_smarthost": "smtp.internal.nexusai-platform:587",
+      "smtp_from": "alerts@nexusai-platform.internal",
+      "slack_api_url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "route": {
+      "group_by": [
+        "alertname",
+        "cluster",
+        "service"
+      ],
+      "group_wait": "30s",
+      "group_interval": "5m",
+      "repeat_interval": "3h",
+      "receiver": "team-notifications"
+    },
+    "receivers": [
+      {
+        "name": "team-notifications",
+        "slack_configs": [
+          {
+            "api_url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
+            "channel": "#platform-alerts",
+            "send_resolved": true
+          }
+        ],
+        "email_configs": [
+          {
+            "to": "platform-team@nexusai-platform.internal",
+            "subject": "NexusAI Platform Alert: {{ .GroupLabels.alertname }}",
+            "send_resolved": true
+          }
+        ],
+        "webhook_configs": [
+          {
+            "url": "https://psd.nexusai-platform.internal/webhook/alerts",
+            "send_resolved": true
+          }
+        ]
+      },
+      {
+        "name": "on-call-engineer",
+        "webhook_configs": [
+          {
+            "url": "https://pagerduty.nexusai-platform.internal/events",
+            "send_resolved": true
+          }
+        ],
+        "email_configs": [
+          {
+            "to": "on-call@nexusai-platform.internal",
+            "subject": "PAGERDUTY: {{ .GroupLabels.alertname }}",
+            "send_resolved": true
+          }
+        ]
+      }
+    ],
+    "inhibit_rules": [
+      {
+        "source_match": {
+          "severity": "critical"
+        },
+        "target_match": {
+          "severity": "warning"
+        },
+        "equal": [
+          "alertname",
+          "dev",
+          "instance"
+        ]
+      }
+    ]
+  },
+  "alert_rules": [
+    {
+      "alert": "HighErrorRate",
+      "expr": "rate(http_requests_total{status=~\"5..\"}[5m]) > 0.05",
+      "for": "2m",
+      "labels": {
+        "severity": "critical",
+        "team": "platform"
+      },
+      "annotations": {
+        "summary": "High error rate detected ({{ $value | printf \"%.2f\" }}%)",
+        "description": "HTTP error rate has been above 5% for more than 2 minutes.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/high-error-rate"
+      }
+    },
+    {
+      "alert": "HighLatency",
+      "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5",
+      "for": "5m",
+      "labels": {
+        "severity": "warning",
+        "team": "platform"
+      },
+      "annotations": {
+        "summary": "High 95th percentile latency ({{ $value | printf \"%.2f\" }}s)",
+        "description": "95th percentile HTTP request latency is above 500ms for more than 5 minutes.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/high-latency"
+      }
+    },
+    {
+      "alert": "ServiceDown",
+      "expr": "up == 0",
+      "for": "1m",
+      "labels": {
+        "severity": "critical",
+        "team": "platform"
+      },
+      "annotations": {
+        "summary": "Service {{ $labels.job }} is down",
+        "description": "{{ $labels.job }} has been down for more than 1 minute.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/service-down"
+      }
+    },
+    {
+      "alert": "DiskSpaceLow",
+      "expr": "(node_filesystem_size_bytes - node_filesystem_free_bytes) / node_filesystem_size_bytes > 0.85",
+      "for": "15m",
+      "labels": {
+        "severity": "warning",
+        "team": "infrastructure"
+      },
+      "annotations": {
+        "summary": "Disk space low ({{ $value | printf \"%.0f\" }}%)",
+        "description": "Disk partition is more than 85% filled.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/disk-space-low"
+      }
+    },
+    {
+      "alert": "CPUHigh",
+      "expr": "100 - (avg by(instance) (irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100) > 85",
+      "for": "10m",
+      "labels": {
+        "severity": "warning",
+        "team": "infrastructure"
+      },
+      "annotations": {
+        "summary": "High CPU usage ({{ $value | printf \"%.0f\" }}%)",
+        "description": "CPU usage is above 85% for more than 10 minutes.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/cpu-high"
+      }
+    },
+    {
+      "alert": "MemoryHigh",
+      "expr": "(node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.90",
+      "for": "10m",
+      "labels": {
+        "severity": "warning",
+        "team": "infrastructure"
+      },
+      "annotations": {
+        "summary": "High memory usage ({{ $value | printf \"%.0f\" }}%)",
+        "description": "Memory usage is above 90% for more than 10 minutes.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/memory-high"
+      }
+    },
+    {
+      "alert": "CertificateExpiringSoon",
+      "expr": "probe_ssl_earliest_cert_expiry < 86400 * 30",
+      "for": "1h",
+      "labels": {
+        "severity": "warning",
+        "team": "security"
+      },
+      "annotations": {
+        "summary": "SSL certificate expires in less than 30 days ({{ $value | printf \"%.0f\" }} days)",
+        "description": "SSL certificate for {{ $labels.instance }} is expiring soon.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/certificate-expiring"
+      }
+    },
+    {
+      "alert": "AuthenticationFailuresHigh",
+      "expr": "rate(auth_failed_total[5m]) > 10",
+      "for": "5m",
+      "labels": {
+        "severity": "warning",
+        "team": "security"
+      },
+      "annotations": {
+        "summary": "High authentication failure rate ({{ $value | printf \"%.0f\" }}/min)",
+        "description": "Authentication failure rate is above 10 per minute for more than 5 minutes.\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}",
+        "runbook": "https://docs.nexusai-platform.internal/runbooks/auth-failures-high"
+      }
+    }
+  ]
+}

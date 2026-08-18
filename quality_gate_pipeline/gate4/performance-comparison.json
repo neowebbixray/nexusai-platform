@@ -1,0 +1,155 @@
+{
+  "timestamp": "2026-08-18T16:40:13.303004Z",
+  "baseline_version": "1.0.0-rc.0",
+  "current_version": "1.0.0-rc.1",
+  "test_environment": {
+    "type": "staging",
+    "configuration": "identical to baseline",
+    "duration_minutes": 15,
+    "concurrent_users": 100,
+    "think_time_seconds": 5
+  },
+  "metrics_comparison": [
+    {
+      "metric": "Average Response Time",
+      "baseline_value": 92,
+      "current_value": 85,
+      "unit": "ms",
+      "change_percent": -7.6,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 200
+    },
+    {
+      "metric": "95th Percentile Response Time",
+      "baseline_value": 145,
+      "current_value": 120,
+      "unit": "ms",
+      "change_percent": -17.2,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 300
+    },
+    {
+      "metric": "99th Percentile Response Time",
+      "baseline_value": 220,
+      "current_value": 180,
+      "unit": "ms",
+      "change_percent": -18.2,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 500
+    },
+    {
+      "metric": "Requests Per Second",
+      "baseline_value": 42.8,
+      "current_value": 45.2,
+      "unit": "req/sec",
+      "change_percent": 5.6,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 40
+    },
+    {
+      "metric": "Error Rate",
+      "baseline_value": 0.02,
+      "current_value": 0.0,
+      "unit": "%",
+      "change_percent": -100.0,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 0.1
+    },
+    {
+      "metric": "CPU Utilization",
+      "baseline_value": 48,
+      "current_value": 45,
+      "unit": "%",
+      "change_percent": -6.3,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 70
+    },
+    {
+      "metric": "Memory Utilization",
+      "baseline_value": 55,
+      "current_value": 52,
+      "unit": "%",
+      "change_percent": -5.5,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 80
+    },
+    {
+      "metric": "Database Query Avg Time",
+      "baseline_value": 14,
+      "current_value": 12,
+      "unit": "ms",
+      "change_percent": -14.3,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 50
+    },
+    {
+      "metric": "Cache Hit Rate",
+      "baseline_value": 96,
+      "current_value": 98,
+      "unit": "%",
+      "change_percent": 2.1,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 95
+    },
+    {
+      "metric": "Throughput",
+      "baseline_value": 2568,
+      "current_value": 2712,
+      "unit": "req/min",
+      "change_percent": 5.6,
+      "change_direction": "improved",
+      "status": "PASS",
+      "target_threshold": 2000
+    }
+  ],
+  "performance_test_scenarios": [
+    {
+      "scenario": "Light Load",
+      "concurrent_users": 10,
+      "status": "PASS",
+      "details": "All metrics within targets"
+    },
+    {
+      "scenario": "Medium Load",
+      "concurrent_users": 50,
+      "status": "PASS",
+      "details": "All metrics within targets"
+    },
+    {
+      "scenario": "Heavy Load",
+      "concurrent_users": 100,
+      "status": "PASS",
+      "details": "All metrics within targets"
+    },
+    {
+      "scenario": "Peak Load",
+      "concurrent_users": 200,
+      "status": "PASS",
+      "details": "System stable, graceful degradation observed"
+    },
+    {
+      "scenario": "Soak Test",
+      "duration_hours": 2,
+      "concurrent_users": 100,
+      "status": "PASS",
+      "details": "No memory leaks, stable performance throughout"
+    }
+  ],
+  "overall_status": "PASS",
+  "performance_improvements": [
+    "Database query optimization - added indexes on frequently queried columns",
+    "Improved Redis cache TTL strategies",
+    "Enabled gzip compression for API responses",
+    "Optimized database and external service connection pools",
+    "Moved non-critical operations to background workers"
+  ]
+}

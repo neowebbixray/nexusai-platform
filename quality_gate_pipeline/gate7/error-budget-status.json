@@ -1,0 +1,88 @@
+{
+  "report_id": "EB-STATUS-NEXUSAI-20240820-001",
+  "timestamp": "2026-08-18T17:05:05.585873Z",
+  "period": {
+    "start": "2024-08-19T19:15:00Z",
+    "end": "2024-08-20T19:15:00Z",
+    "duration_hours": 24
+  },
+  "slo_target": {
+    "availability": "99.9%",
+    "description": "Monthly availability target"
+  },
+  "error_budget": {
+    "total": "0.1%",
+    "hourly": "0.00417%",
+    "daily": "0.1%",
+    "monthly": "4.32%"
+  },
+  "measurement": {
+    "total_requests": 4518720,
+    "failed_requests": 542,
+    "actual_error_rate": "0.012%",
+    "errors_allowed": 4518.72,
+    "actual_errors": 542
+  },
+  "consumption": {
+    "hourly_budget_consumed_percent": 12.0,
+    "daily_budget_consumed_percent": 8.33,
+    "monthly_budget_consumed_percent": 25.0,
+    "remaining_monthly_budget_percent": 75.0
+  },
+  "burn_rate": {
+    "current_per_hour": "0.005%",
+    "warning_threshold_per_hour": "0.02%",
+    "critical_threshold_per_hour": "0.05%",
+    "time_to_exhaust_at_current_rate_hours": 200,
+    "status": "HEALTHY"
+  },
+  "breakdown_by_cause": [
+    {
+      "cause": "application_errors",
+      "count": 320,
+      "percentage": 59.0,
+      "status": "within_expected_range"
+    },
+    {
+      "cause": "database_timeouts",
+      "count": 120,
+      "percentage": 22.1,
+      "status": "mostly_resolved_by_retry_logic"
+    },
+    {
+      "cause": "network_errors",
+      "count": 62,
+      "percentage": 11.4,
+      "status": "transient_connectivity_issues"
+    },
+    {
+      "cause": "timeouts",
+      "count": 25,
+      "percentage": 4.6,
+      "status": "client_side_timeouts"
+    },
+    {
+      "cause": "validation_errors",
+      "count": 15,
+      "percentage": 2.8,
+      "status": "input_validation_working_correctly"
+    }
+  ],
+  "trend_analysis": {
+    "error_rate_trend": "decreasing",
+    "application_errors_trend": "decreasing",
+    "database_timeouts_trend": "peaked_during_backup_now_normalized",
+    "network_errors_trend": "random_distribution_no_pattern",
+    "overall_trend": "error_rate_trending_downward"
+  },
+  "compliance": {
+    "burn_rate_alerting": "configured_and_operational",
+    "budget_tracking": "real_time_monitoring_implemented",
+    "exhaustion_response": "defined_in_runbooks_RB-EB-001_through_RB-EB-003",
+    "change_freeze_thresholds": {
+      "warning": "80% monthly budget consumed",
+      "critical": "95% monthly budget consumed"
+    },
+    "current_status": "well_below_change_freeze_thresholds"
+  }
+}

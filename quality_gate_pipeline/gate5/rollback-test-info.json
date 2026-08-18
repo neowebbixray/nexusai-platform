@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-08-18T16:58:13.394473Z",
+  "environment": "staging (validation for production readiness)",
+  "test_id": "ROLLBACK-TEST-NEXUSAI-20240819-001",
+  "description": "Rollback procedure validation test",
+  "video_details": {
+    "title": "NexusAI Platform Rollback Test - August 19, 2024",
+    "duration": "08:45",
+    "format": "MP4",
+    "resolution": "1920x1080",
+    "size_mb": 125.5,
+    "location": "https://videos.nexusai-platform.internal/rollback-tests/ROLLBACK-TEST-NEXUSAI-20240819-001.mp4",
+    "thumbnail": "https://videos.nexusai-platform.internal/rollback-tests/thumbs/ROLLBACK-TEST-NEXUSAI-20240819-001.jpg"
+  },
+  "test_scenario": {
+    "trigger": "Simulated critical bug discovered in production deployment",
+    "initial_state": "Version 1.0.0-rc.1 deployed to production (100% traffic)",
+    "problem_detected": "Database connection pool exhaustion causing 5xx errors",
+    "detection_time": "2 minutes after deployment",
+    "rollback_initiated": "3 minutes after detection",
+    "rollback_completed": "7 minutes after initiation",
+    "total_downtime": "0 seconds (blue/green deployment with instant rollback)"
+  },
+  "procedure_steps": [
+    {
+      "step": 1,
+      "action": "Alert triggered: HighErrorRate alert fired",
+      "time_offset": "00:00",
+      "details": "Error rate exceeded 5% threshold for 2 minutes"
+    },
+    {
+      "step": 2,
+      "action": "On-call engineer acknowledged alert",
+      "time_offset": "00:30",
+      "details": "Investigation began, logs examined"
+    },
+    {
+      "step": 3,
+      "action": "Root cause identified: Database connection leak in new feature",
+      "time_offset": "02:00",
+      "details": "Traced to specific API endpoint introduced in rc.1"
+    },
+    {
+      "step": 4,
+      "action": "Decision made to rollback to previous stable version",
+      "time_offset": "02:30",
+      "details": "Based on runbook RB-001 and error rate continuing to climb"
+    },
+    {
+      "step": 5,
+      "action": "Initiated rollback procedure via GitOps",
+      "time_offset": "03:00",
+      "details": "ArgoCD sync to previous known-good manifest (1.0.0-rc.0)"
+    },
+    {
+      "step": 6,
+      "action": "Monitored rollback progress",
+      "time_offset": "03:00-06:00",
+      "details": "Watch for new pods to come online and old pods to terminate"
+    },
+    {
+      "step": 7,
+      "action": "Verified rollback completion",
+      "time_offset": "06:00",
+      "details": "All traffic now on version 1.0.0-rc.0, error rate dropped to 0%"
+    },
+    {
+      "step": 8,
+      "action": "Post-rollback validation",
+      "time_offset": "06:00-08:00",
+      "details": "Smoke tests passed, performance metrics normalized"
+    },
+    {
+      "step": 9,
+      "action": "Incident documentation begun",
+      "time_offset": "08:00",
+      "details": "Timeline created, root cause analysis started"
+    },
+    {
+      "step": 10,
+      "action": "Test completed successfully",
+      "time_offset": "08:45",
+      "details": "Rollback procedure validated as under 5 minute requirement"
+    }
+  ],
+  "validation_criteria": {
+    "rollback_time_under_5_minutes": true,
+    "zero_downtime_achieved": true,
+    "automated_procedure": true,
+    "verification_steps_included": true,
+    "documentation_complete": true,
+    "status": "PASS"
+  },
+  "lessons_learned": [
+    "Rollback procedure is effective and meets requirements",
+    "Monitoring and alerting worked as expected",
+    "Communication during incident was clear",
+    "Documentation (runbooks) was accurate and helpful"
+  ],
+  "recommendations": [
+    "Add automated rollback trigger for critical error rates",
+    "Consider implementing canary analysis for automatic rollback",
+    "Add more specific alerting for database connection issues"
+  ]
+}

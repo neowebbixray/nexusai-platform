@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.553" timestamp="2026-08-18T23:01:50.991197+06:30" hostname="neominnthus-MacBook-Pro.local"><testcase classname="" name="backend.tests.test_unit" time="0.000"><error message="collection failure">ImportError while importing test module '/Users/neominnthu/Desktop/dma/nexusai_platform/backend/tests/test_unit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.11.16-macos-x86_64-none/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_unit.py:4: in &lt;module&gt;
+    from app.main import app
+E   ModuleNotFoundError: No module named 'app'</error></testcase></testsuite></testsuites>

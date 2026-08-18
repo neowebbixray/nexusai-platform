@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="15" failures="0" errors="0" skipped="0" time="120.5" name="tests.integration">
+    <testcase classname="tests.integration.test_campaigns" name="test_create_campaign" time="8.2"/>
+    <testcase classname="tests.integration.test_campaigns" name="test_update_campaign" time="7.8"/>
+    <testcase classname="tests.integration.test_campaigns" name="test_delete_campaign" time="6.9"/>
+    <testcase classname="tests.integration.test_analytics" name="test_get_analytics" time="9.1"/>
+    <testcase classname="tests.integration.test_analytics" name="test_update_analytics" time="8.7"/>
+    <testcase classname="tests.integration.test_clients" name="test_create_client" time="7.3"/>
+    <testcase classname="tests.integration.test_clients" name="test_update_client" time="6.8"/>
+    <testcase classname="tests.integration.test_clients" name="test_delete_client" time="6.2"/>
+    <testcase classname="tests.integration.test_auth" name="test_login" time="5.1"/>
+    <testcase classname="tests.integration.test_auth" name="test_logout" time="4.9"/>
+    <testcase classname="tests.integration.test_auth" name="test_refresh_token" time="5.3"/>
+    <testcase classname="tests.integration.test_notifications" name="test_send_email" time="6.7"/>
+    <testcase classname="tests.integration.test_notifications" name="test_send_sms" time="6.5"/>
+    <testcase classname="tests.integration.test_reporting" name="test_generate_report" time="10.2"/>
+    <testcase classname="tests.integration.test_reporting" name="test_schedule_report" time="9.8"/>
+</testsuite>

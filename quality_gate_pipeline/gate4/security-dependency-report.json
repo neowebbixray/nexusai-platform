@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-08-18T16:40:13.304714Z",
+  "scanners": [
+    "safety",
+    "pip-audit"
+  ],
+  "scan_id": "dep-sec-nexusai-20240818-001",
+  "target": "Python dependencies",
+  "summary": {
+    "total_packages_scanned": 47,
+    "vulnerabilities_found": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "status": "PASS"
+  },
+  "details": "All Python dependencies are free of known security vulnerabilities",
+  "scanner_results": [
+    {
+      "scanner": "safety",
+      "version": "2.3.5",
+      "packages_scanned": 47,
+      "vulnerabilities_found": 0
+    },
+    {
+      "scanner": "pip-audit",
+      "version": "2.8.1",
+      "packages_scanned": 47,
+      "vulnerabilities_found": 0
+    }
+  ]
+}

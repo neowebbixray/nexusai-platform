@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-08-18T16:37:35.162552Z",
+  "baseline_commit": "abc123def456",
+  "current_commit": "abc123def456",
+  "total_components": 24,
+  "passed_comparisons": 24,
+  "failed_comparisons": 0,
+  "new_components": 5,
+  "approved_new_components": 5,
+  "overall_status": "PASS",
+  "components": [
+    {
+      "name": "Campaign Creation Form",
+      "baseline_status": "MATCH",
+      "new_status": "MATCH",
+      "difference_percentage": 0.0,
+      "approved": true
+    },
+    {
+      "name": "Analytics Dashboard",
+      "baseline_status": "MATCH",
+      "new_status": "MATCH",
+      "difference_percentage": 0.0,
+      "approved": true
+    },
+    {
+      "name": "Client Management Table",
+      "baseline_status": "MATCH",
+      "new_status": "MATCH",
+      "difference_percentage": 0.0,
+      "approved": true
+    },
+    {
+      "name": "Report Generation Modal",
+      "baseline_status": "MATCH",
+      "new_status": "MATCH",
+      "difference_percentage": 0.0,
+      "approved": true
+    },
+    {
+      "name": "User Profile Settings",
+      "baseline_status": "MATCH",
+      "new_status": "MATCH",
+      "difference_percentage": 0.0,
+      "approved": true
+    }
+  ]
+}

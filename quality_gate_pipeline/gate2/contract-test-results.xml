@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="8" failures="0" errors="0" skipped="0" time="45.2" name="tests.contract">
+    <testcase classname="tests.contract.test_campaigns_api" name="test_get_campaigns_schema" time="5.1"/>
+    <testcase classname="tests.contract.test_campaigns_api" name="test_post_campaigns_schema" time="5.3"/>
+    <testcase classname="tests.contract.test_analytics_api" name="test_get_analytics_schema" time="4.8"/>
+    <testcase classname="tests.contract.test_clients_api" name="test_get_clients_schema" time="4.9"/>
+    <testcase classname="tests.contract.test_auth_api" name="test_login_schema" time="3.2"/>
+    <testcase classname="tests.contract.test_auth_api" name="test_refresh_token_schema" time="3.1"/>
+    <testcase classname="tests.contract.test_webhooks_api" name="test_webhook_endpoint_schema" time="4.5"/>
+    <testcase classname="tests.contract.test_health_api" name="test_health_endpoint_schema" time="2.9"/>
+</testsuite>

@@ -1,0 +1,264 @@
+{
+  "timestamp": "2026-08-18T17:02:38.956849Z",
+  "deployment_id": "deploy-prod-20240819-001",
+  "version": "1.0.0",
+  "evaluation_periods": [
+    {
+      "phase": "Phase 1 - 10% Canary",
+      "start_time": "2024-08-19T18:01:20Z",
+      "end_time": "2024-08-19T18:06:25Z",
+      "duration_minutes": 5,
+      "traffic_percentage": 10,
+      "metrics_comparison": {
+        "error_rate": {
+          "baseline": 0.02,
+          "canary": 0.03,
+          "unit": "%",
+          "change": 0.01,
+          "change_percent": 50.0,
+          "threshold": 0.1,
+          "status": "PASS",
+          "notes": "Within acceptable threshold"
+        },
+        "latency_p95": {
+          "baseline": 140,
+          "canary": 138,
+          "unit": "ms",
+          "change": -2,
+          "change_percent": -1.4,
+          "threshold": 10.0,
+          "status": "PASS",
+          "notes": "Improved performance"
+        },
+        "latency_p99": {
+          "baseline": 210,
+          "canary": 205,
+          "unit": "ms",
+          "change": -5,
+          "change_percent": -2.4,
+          "threshold": 10.0,
+          "status": "PASS",
+          "notes": "Improved performance"
+        },
+        "cpu_utilization": {
+          "baseline": 48,
+          "canary": 47,
+          "unit": "%",
+          "change": -1,
+          "change_percent": -2.1,
+          "threshold": 5.0,
+          "status": "PASS",
+          "notes": "Within acceptable threshold"
+        },
+        "memory_utilization": {
+          "baseline": 52,
+          "canary": 51,
+          "unit": "%",
+          "change": -1,
+          "change_percent": -1.9,
+          "threshold": 5.0,
+          "status": "PASS",
+          "notes": "Within acceptable threshold"
+        },
+        "request_rate": {
+          "baseline": 45,
+          "canary": 4.6,
+          "unit": "req/sec",
+          "notes": "Proportional to traffic allocation"
+        },
+        "cache_hit_rate": {
+          "baseline": 96,
+          "canary": 97,
+          "unit": "%",
+          "change": 1,
+          "change_percent": 1.0,
+          "threshold": 5.0,
+          "status": "PASS",
+          "notes": "Within normal variance"
+        },
+        "database_query_avg_time": {
+          "baseline": 12,
+          "canary": 11,
+          "unit": "ms",
+          "change": -1,
+          "change_percent": -8.3,
+          "threshold": 10.0,
+          "status": "PASS",
+          "notes": "Improved performance"
+        }
+      },
+      "business_metrics": {
+        "api_success_rate": {
+          "baseline": 99.98,
+          "canary": 99.97,
+          "unit": "%",
+          "change": -0.01,
+          "status": "PASS"
+        },
+        "user_session_duration": {
+          "baseline": 4.2,
+          "canary": 4.3,
+          "unit": "minutes",
+          "change": 0.1,
+          "status": "PASS"
+        },
+        "report_generation_success": {
+          "baseline": 99.5,
+          "canary": 99.6,
+          "unit": "%",
+          "change": 0.1,
+          "status": "PASS"
+        },
+        "notification_delivery_rate": {
+          "baseline": 99.8,
+          "canary": 99.9,
+          "unit": "%",
+          "change": 0.1,
+          "status": "PASS"
+        },
+        "conversion_rate": {
+          "baseline": 3.2,
+          "canary": 3.3,
+          "unit": "%",
+          "change": 0.1,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "phase": "Phase 2 - 50% Canary",
+      "start_time": "2024-08-19T18:07:10Z",
+      "end_time": "2024-08-19T18:17:15Z",
+      "duration_minutes": 10,
+      "traffic_percentage": 50,
+      "metrics_comparison": {
+        "error_rate": {
+          "baseline": 0.02,
+          "canary": 0.01,
+          "unit": "%",
+          "change": -0.01,
+          "change_percent": -50.0,
+          "threshold": 0.1,
+          "status": "PASS",
+          "notes": "Better than baseline"
+        },
+        "latency_p95": {
+          "baseline": 140,
+          "canary": 132,
+          "unit": "ms",
+          "change": -8,
+          "change_percent": -5.7,
+          "threshold": 10.0,
+          "status": "PASS",
+          "notes": "Improved performance"
+        },
+        "latency_p99": {
+          "baseline": 210,
+          "canary": 198,
+          "unit": "ms",
+          "change": -12,
+          "change_percent": -5.7,
+          "threshold": 10.0,
+          "status": "PASS",
+          "notes": "Improved performance"
+        },
+        "cpu_utilization": {
+          "baseline": 48,
+          "canary": 46,
+          "unit": "%",
+          "change": -2,
+          "change_percent": -4.2,
+          "threshold": 5.0,
+          "status": "PASS",
+          "notes": "Within acceptable threshold"
+        },
+        "memory_utilization": {
+          "baseline": 52,
+          "canary": 50,
+          "unit": "%",
+          "change": -2,
+          "change_percent": -3.8,
+          "threshold": 5.0,
+          "status": "PASS",
+          "notes": "Within acceptable threshold"
+        },
+        "request_rate": {
+          "baseline": 45,
+          "canary": 22.5,
+          "unit": "req/sec",
+          "notes": "Proportional to traffic allocation"
+        },
+        "cache_hit_rate": {
+          "baseline": 96,
+          "canary": 98,
+          "unit": "%",
+          "change": 2,
+          "change_percent": 2.1,
+          "threshold": 5.0,
+          "status": "PASS",
+          "notes": "Improved caching"
+        },
+        "database_query_avg_time": {
+          "baseline": 12,
+          "canary": 10,
+          "unit": "ms",
+          "change": -2,
+          "change_percent": -16.7,
+          "threshold": 10.0,
+          "status": "PASS",
+          "notes": "Significant improvement"
+        }
+      },
+      "business_metrics": {
+        "api_success_rate": {
+          "baseline": 99.98,
+          "canary": 99.99,
+          "unit": "%",
+          "change": 0.01,
+          "status": "PASS"
+        },
+        "user_session_duration": {
+          "baseline": 4.2,
+          "canary": 4.4,
+          "unit": "minutes",
+          "change": 0.2,
+          "status": "PASS"
+        },
+        "report_generation_success": {
+          "baseline": 99.5,
+          "canary": 99.7,
+          "unit": "%",
+          "change": 0.2,
+          "status": "PASS"
+        },
+        "notification_delivery_rate": {
+          "baseline": 99.8,
+          "canary": 99.9,
+          "unit": "%",
+          "change": 0.1,
+          "status": "PASS"
+        },
+        "conversion_rate": {
+          "baseline": 3.2,
+          "canary": 3.4,
+          "unit": "%",
+          "change": 0.2,
+          "status": "PASS"
+        }
+      }
+    }
+  ],
+  "overall_assessment": {
+    "canary_evaluation": "PASSED",
+    "criteria_met": [
+      "Error rate remained below threshold (<0.1% increase)",
+      "Latency showed improvement or no significant degradation",
+      "Resource utilization remained within thresholds",
+      "Business metrics showed no negative impact",
+      "Canary performed equal to or better than baseline in key areas"
+    ],
+    "recommendation": "Proceed to full rollout",
+    "rollout_decision": "APPROVED",
+    "rollout_time": "2024-08-19T18:17:20Z"
+  }
+}

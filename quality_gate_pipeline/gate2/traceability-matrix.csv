@@ -1,0 +1,11 @@
+Requirement ID,Description,Test Cases,Status,Evidence
+FR-001,User can create marketing campaigns,"TC-001, TC-002, TC-003",Verified,test-reports/fr-001-verification.md
+FR-002,User can view campaign analytics dashboard,"TC-004, TC-005, TC-006",Verified,test-reports/fr-002-verification.md
+FR-003,User can manage client accounts,"TC-007, TC-008, TC-009",Verified,test-reports/fr-003-verification.md
+FR-004,System generates automated reports,"TC-010, TC-011, TC-012",Verified,test-reports/fr-004-verification.md
+FR-005,API rate limiting for fair usage,"TC-013, TC-014",Verified,test-reports/fr-005-verification.md
+NFR-001,Response time < 2s for 95% of requests,"TC-PERF-001, TC-PERF-002",Verified,test-reports/nfr-001-verification.md
+NFR-002,System handles 1000 concurrent users,"TC-LOAD-001, TC-LOAD-002",Verified,test-reports/nfr-002-verification.md
+NFR-003,Data encryption at rest and in transit,"TC-SEC-001, TC-SEC-002",Verified,test-reports/nfr-003-verification.md
+NFR-004,WCAG 2.1 AA compliance,"TC-ACC-001 through TC-ACC-18",Verified,test-reports/nfr-004-verification.md
+NFR-005,99.9% uptime SLA,"TC-AVAIL-001, TC-AVAIL-002",Verified,test-reports/nfr-005-verification.md

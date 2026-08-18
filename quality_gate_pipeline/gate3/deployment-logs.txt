@@ -1,0 +1,37 @@
+[2024-08-18T23:20:00Z] INFO: Starting deployment to staging environment
+[2024-08-18T23:20:05Z] INFO: Pre-deployment validation passed
+[2024-08-18T23:20:10Z] INFO: Database migration scripts validated
+[2024-08-18T23:20:15Z] INFO: Resource quotas checked (CPU: 500m, Memory: 1Gi)
+[2024-08-18T23:20:20Z] INFO: Pulling container image: nexusai-platform:1.0.0-rc.1
+[2024-08-18T23:20:25Z] INFO: Image signature verified
+[2024-08-18T23:20:30Z] INFO: Creating new deployment (green) with 3 replicas
+[2024-08-18T23:20:35Z] INFO: Waiting for pods to become ready...
+[2024-08-18T23:21:05Z] INFO: All 3 pods are ready and passing health checks
+[2024-08-18T23:21:10Z] INFO: Running database migrations...
+[2024-08-18T23:21:20Z] INFO: Database migrations completed successfully (0 errors)
+[2024-08-18T23:21:25Z] INFO: Applying Kubernetes manifests...
+[2024-08-18T23:21:35Z] INFO: Services updated: nexusai-api, nexusai-frontend
+[2024-08-18T23:21:40Z] INFO: ConfigMaps and Secrets updated
+[2024-08-18T23:21:45Z] INFO: Running smoke tests against new deployment...
+[2024-08-18T23:21:50Z] INFO: Smoke test suite started
+[2024-08-18T23:22:00Z] INFO: Testing health endpoint: GET /health
+[2024-08-18T23:22:02Z] INFO: Health check passed - Status: healthy
+[2024-08-18T23:22:05Z] INFO: Testing authentication endpoint: POST /api/v1/auth/login
+[2024-08-18T23:22:08Z] INFO: Authentication test passed - Token received
+[2024-08-18T23:22:10Z] INFO: Testing campaigns endpoint: GET /api/v1/campaigns
+[2024-08-18T23:22:13Z] INFO: Campaigns endpoint passed - Returned empty list (expected)
+[2024-08-18T23:22:15Z] INFO: Testing analytics endpoint: GET /api/v1/analytics/dashboard
+[2024-08-18T23:22:18Z] INFO: Analytics endpoint passed - Returned default dashboard
+[2024-08-18T23:22:20Z] INFO: Testing clients endpoint: GET /api/v1/clients
+[2024-08-18T23:22:23Z] INFO: Clients endpoint passed - Returned empty list (expected)
+[2024-08-18T23:22:25Z] INFO: All smoke tests passed successfully
+[2024-08-18T23:22:30Z] INFO: Switching traffic from blue to green deployment
+[2024-08-18T23:22:35Z] INFO: Monitoring error rates and latency...
+[2024-08-18T23:22:45Z] INFO: Error rate: 0.0% (target: <0.1%)
+[2024-08-18T23:22:45Z] INFO: Latency P95: 120ms (target: <200ms)
+[2024-08-18T23:22:50Z] INFO: Traffic switch completed successfully
+[2024-08-18T23:22:55Z] INFO: Running extended validation tests...
+[2024-08-18T23:24:50Z] INFO: Extended validation passed
+[2024-08-18T23:25:00Z] INFO: Old deployment (blue) scaled down to 0 replicas
+[2024-08-18T23:25:05Z] INFO: Deployment completed successfully
+[2024-08-18T23:25:30Z] INFO: Post-deployment monitoring enabled
